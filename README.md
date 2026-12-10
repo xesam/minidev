@@ -70,6 +70,7 @@
 | [`@mini-dev/hook`](https://www.npmjs.com/package/@mini-dev/hook) | ![npm](https://img.shields.io/npm/v/@mini-dev/hook.svg) | 拦截 / 增强 `App`、`Page`、`Component` 的 Option 方法——一次配置，全局兜底 | [xesam/minidev-hook](https://github.com/xesam/minidev-hook) |
 | [`@mini-dev/env`](https://www.npmjs.com/package/@mini-dev/env) | ![npm](https://img.shields.io/npm/v/@mini-dev/env.svg) | 按 `envVersion` 区分 develop / trial / release 多环境参数 | [xesam/minidev-env](https://github.com/xesam/minidev-env) |
 | [`@mini-dev/compose`](https://www.npmjs.com/package/@mini-dev/compose) | ![npm](https://img.shields.io/npm/v/@mini-dev/compose.svg) | 组件复用：`presets` 预设构造器 + `relations` 组件间关系，在 `Behavior` 之上组合 | [xesam/minidev-compose](https://github.com/xesam/minidev-compose) |
+| [`@mini-dev/lifecycle`](https://www.npmjs.com/package/@mini-dev/lifecycle) | ![npm](https://img.shields.io/npm/v/@mini-dev/lifecycle.svg) | 页面生命周期上下文增强：识别显示原因（`enter` / `return` / `resume`）、维护会话内有界访问历史、查询页面实例生命周期状态。可选经 `@mini-dev/hook` decoration 装配 | [xesam/minidev-lifecycle](https://github.com/xesam/minidev-lifecycle) |
 
 #### 路由与导航层
 
@@ -120,6 +121,7 @@ graph TB
         hook["@mini-dev/hook<br/>App/Page/Component 拦截"]
         env["@mini-dev/env<br/>多环境配置"]
         compose["@mini-dev/compose<br/>组件预设 + 关系"]
+        lifecycle["@mini-dev/lifecycle<br/>显示原因 + 访问历史"]
     end
 
     subgraph 路由与导航
@@ -141,6 +143,7 @@ graph TB
 
     %% 伴生关系
     event -.->|伴生包 event-hook<br/>自动接线生命周期| hook
+    lifecycle -.->|内置 decoration 工厂<br/>可选经 hook 装配| hook
     markdown -.->|LLM 流式回复| request
 
     %% 协作关系
@@ -156,6 +159,7 @@ graph TB
 | `router` ↔ `condition` | 正交两个维度：路由决定「去哪里」，condition 决定「去之前先满足什么」 |
 | `hook` ↔ `unipath` | hook 全局兜底为每个页面注入分享，unipath 生成统一格式分享链接 |
 | `hook` ↔ `event-hook` | event-hook 是 event 的伴生包，通过 hook 的 decoration 协议接线生命周期，零猴补丁 |
+| `hook` ↔ `lifecycle` | lifecycle 内置符合 hook decoration 协议的装配工厂（`createPageLifecycleHook` / `createAppLifecycleHook`），已用 hook 接管页面构造时开箱即用，运行时零依赖 |
 | `request` ↔ `markdown` | markdown 渲染 LLM 流式输出时，request 的 `enableChunked` 提供分块数据源 |
 | `unipath` ↔ `router` | unipath 生成带 `name` 的入口 URL 落首页，首页用 router 的 name 路由分发到目标页 |
 
@@ -170,6 +174,9 @@ graph TB
 ```bash
 # 基础设施
 npm install @mini-dev/hook @mini-dev/env @mini-dev/compose
+
+# 页面生命周期上下文
+npm install @mini-dev/lifecycle
 
 # 路由与导航
 npm install @mini-dev/router @mini-dev/unipath @mini-dev/condition
@@ -227,6 +234,7 @@ npm install @mini-dev/markdown-core @mini-dev/markdown-adapter-wechat
 | `@mini-dev/hook` | ![npm](https://img.shields.io/npm/v/@mini-dev/hook.svg) | 微信 / 支付宝 / 抖音 | 构建型单包（tsup） |
 | `@mini-dev/env` | ![npm](https://img.shields.io/npm/v/@mini-dev/env.svg) | 微信 | 源码直发（jest） |
 | `@mini-dev/compose` | ![npm](https://img.shields.io/npm/v/@mini-dev/compose.svg) | 微信 | 源码直发（jest） |
+| `@mini-dev/lifecycle` | ![npm](https://img.shields.io/npm/v/@mini-dev/lifecycle.svg) | 微信 / 支付宝 / 抖音（纯内存实现，不引用平台全局） | pnpm monorepo（1 包） |
 | `@mini-dev/router` | ![npm](https://img.shields.io/npm/v/@mini-dev/router.svg) | 微信 / 支付宝 / 抖音 / 百度 / QQ | 源码直发（jest, 90% 覆盖率门禁） |
 | `@mini-dev/unipath` | ![npm](https://img.shields.io/npm/v/@mini-dev/unipath.svg) | 平台无关 | 构建型单包（tsdown） |
 | `@mini-dev/condition` | ![npm](https://img.shields.io/npm/v/@mini-dev/condition.svg) | 平台无关 | pnpm monorepo（1 包） |
