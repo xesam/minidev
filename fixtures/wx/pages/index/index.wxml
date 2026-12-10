@@ -1,0 +1,4 @@
+<view class="wrap">
+  <view class="title">A 页</view>
+  <button id="go" bindtap="goDetail">去 B 页</button>
+</view>

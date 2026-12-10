@@ -1,0 +1,4 @@
+<view class="wrap">
+  <view class="title">minidev claims · tt</view>
+  <view class="hint">打开控制台看 [CLAIM] 输出</view>
+</view>

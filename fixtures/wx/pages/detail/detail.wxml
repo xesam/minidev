@@ -1,0 +1,4 @@
+<view class="wrap">
+  <view class="title">B 页</view>
+  <button id="back" bindtap="back">返回 A</button>
+</view>

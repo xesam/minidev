@@ -1,0 +1,11 @@
+{
+  "name": "combo-wechat-example",
+  "private": true,
+  "description": "示例自身的开发工具链（运行时依赖在 miniprogram/package.json）",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

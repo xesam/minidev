@@ -1,0 +1,10 @@
+{
+    "name": "sample-{{name}}",
+    "version": "0.0.0",
+    "main": "app.js",
+    "private": true,
+    "dependencies": {
+        "{{name}}": "file:.."
+    },
+    "description": "本地联调 {{name}} 的微信小程序样例"
+}

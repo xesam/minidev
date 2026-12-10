@@ -13,3 +13,6 @@ coverage/
 *.private.config.json
 *.log
 .claude/settings.local.json
+
+# superpowers 过程产物（本地 spec/plan，不入库）
+docs/superpowers/

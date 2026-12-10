@@ -49,8 +49,6 @@ npm install                 # 从 npm 拉取 @mini-dev/hook@^0.5.3 / unipath@^0.
 # 在微信开发者工具中打开 examples/combo-wechat（含 project.config.json 的那一层），执行「工具 → 构建 npm」
 ```
 
-> 也可以从仓库根目录执行 `pnpm install:examples`，等价于上面的 `npm install`。
->
 > 打开的是 `examples/combo-wechat` 而不是 `miniprogram/`：TypeScript 编译插件等工程配置在示例根目录的
 > `project.config.json` 里，打开子目录会丢掉这些配置。
 >
@@ -68,11 +66,12 @@ npm install                 # 从 npm 拉取 @mini-dev/hook@^0.5.3 / unipath@^0.
 
 ## 6. 类型检查
 
-首次需先在仓库根目录执行 `pnpm install:examples`：类型声明来自示例的 npm 依赖（`@mini-dev/unipath` 自带 `.d.ts`；hook / router 见 `typings/mini-dev.d.ts`）。
+类型声明来自示例的 npm 依赖（`@mini-dev/unipath` 自带 `.d.ts`；hook / router 见 `typings/mini-dev.d.ts`），所以要先完成上一节的 `npm install`。
+
+仓库根不维护 `package.json`；本示例的开发工具（pinned TypeScript 5.9.3）放在示例自己的 `package.json`：
 
 ```shell
-# 仓库根目录（推荐，使用仓库内 pinned TypeScript）
-pnpm typecheck
-# 或在本示例目录
-tsc --noEmit
+cd examples/combo-wechat
+npm install          # 装 typescript（devDependency）
+npm run typecheck    # tsc --noEmit
 ```

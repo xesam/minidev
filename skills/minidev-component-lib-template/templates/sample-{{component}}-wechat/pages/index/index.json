@@ -1,0 +1,6 @@
+{
+    "usingComponents": {
+        "{{component}}": "{{name}}"
+    },
+    "navigationBarTitleText": "{{component}} sample"
+}

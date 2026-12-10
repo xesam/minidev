@@ -1,0 +1,15 @@
+{
+  "claim": "MP-PITFALL-0001",
+  "open_page": "pages/index/index",
+  "steps": [
+    { "action": "navigateTo", "url": "/pages/detail/detail" },
+    { "action": "navigateBack", "delta": 1 }
+  ],
+  "expected_logs": {
+    "A:onLoad": 1,
+    "A:onShow": 2,
+    "B:onLoad": 1,
+    "B:onShow": 1
+  },
+  "note": "A→B→navigateBack：A 的 onLoad 只能 1 次，返回仅触发 A:onShow"
+}

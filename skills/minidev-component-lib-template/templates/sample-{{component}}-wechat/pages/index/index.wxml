@@ -1,0 +1,9 @@
+<view class="container">
+    <button bind:tap="handleOpen" type="primary">open {{component}}</button>
+    <{{component}} visible="{{visible}}" mask="{{true}}" bindtapMask="handleClose" mini-class="demo-mini-class">
+        <view class="content">
+            <view>slot content</view>
+            <button bind:tap="handleClose">close</button>
+        </view>
+    </{{component}}>
+</view>

@@ -1,0 +1,12 @@
+{
+  "appid": "your-appid",
+  "projectname": "minidev-claims-wx",
+  "compileType": "miniprogram",
+  "libVersion": "latest",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": false,
+    "postcss": true
+  }
+}

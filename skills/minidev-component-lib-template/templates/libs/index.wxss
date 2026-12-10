@@ -1,0 +1,26 @@
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    visibility: hidden;
+    opacity: 0;
+    background: rgba(0, 0, 0, 0.6);
+    transition-property: all;
+    transition-timing-function: ease-in-out;
+}
+
+.mask.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.{{component}} {
+    position: fixed;
+    visibility: hidden;
+}
+
+.{{component}}.show {
+    visibility: visible;
+}

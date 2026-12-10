@@ -1,0 +1,9 @@
+{
+    "name": "sample-{{component}}-wechat",
+    "version": "0.0.0",
+    "private": true,
+    "description": "微信端示例：通过 file:.. 本地依赖 {{name}} 演示 {{component}} 组件",
+    "dependencies": {
+        "{{name}}": "file:.."
+    }
+}

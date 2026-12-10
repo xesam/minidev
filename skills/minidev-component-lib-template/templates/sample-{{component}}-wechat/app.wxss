@@ -1,0 +1,4 @@
+/* {{component}} sample 全局样式 */
+page {
+    padding: 16rpx;
+}

@@ -17,8 +17,10 @@
 - [4. 包间关系](#4-包间关系)
 - [5. 快速上手](#5-快速上手)
 - [6. 状态总览](#6-状态总览)
+- [7. 三端取证（wiki/claims）](#7-三端取证wikiclaims)
+- [8. 技能（skills/）](#8-技能skills)
 - [示例](#示例)
-- [7. License](#7-license)
+- [9. License](#9-license)
 
 ---
 
@@ -249,6 +251,38 @@ npm install @mini-dev/markdown-core @mini-dev/markdown-adapter-wechat
 
 ---
 
+## 7. 三端取证（wiki/claims）
+
+工具箱里每个"原生小程序就长这样"的判断，都来自一份可复测的记录，而不是印象。它在 [`wiki/claims/`](wiki/claims/)：25 条结论，只收「模型会答错」的东西——官方没写清、官方写了但会踩、三端（微信 / 支付宝 / 抖音）不一致。
+
+- **怎么查**：[`wiki/claims/README.md`](wiki/claims/README.md) 索引表，按平台 × 能力域（xplat / view / comp / ops / pitfall）列出 ID、结论、可信度与验证时间。
+- **怎么信**：每条都带 `verified_at`、复测方式（夹具或 `manual:` 步骤）与 `expires_when`；软过期会自动标黄。
+- **怎么跑**：`bash tools/run-fixture.sh <id>` 可直接在微信 / 抖音开发者工具里复测（当前 2 条有夹具）。
+- **怎么加**：[`skills/minidev-add-wiki`](skills/minidev-add-wiki/SKILL.md)，先过三问准入再写。
+
+三条代表性结论：
+
+| claim | 结论 |
+|---|---|
+| `MP-XPLAT-0004` | 抖音运行时没有 `globalThis` / `window`，读 `globalThis.tt` 抛 `TypeError`——跨平台库必须用平台裸标识符 |
+| `MP-XPLAT-0002` | 支付宝**有** `my.hideShareMenu` / `showShareMenu`（曾被误记为"无法关闭分享"，已更正） |
+| `MP-OPS-0001` | CI 上传后一律是「开发版本」，微信 `robot` / 抖音 `channel` 只是来源槽位，改不了版本类型 |
+
+---
+
+## 8. 技能（skills/）
+
+给 AI coding agent 用的工作流与工程模板，也适合人当 checklist 用：
+
+| skill | 用途 |
+|---|---|
+| [`minidev-add-wiki`](skills/minidev-add-wiki/SKILL.md) | 把一条观察变成可复测的 claim（三问准入 → front-matter → 夹具门槛 → 自检） |
+| [`minidev-logic-lib-template`](skills/minidev-logic-lib-template/SKILL.md) | 起一个能被「构建 npm」消费的 JS 库（tsdown 双格式 + 依赖内联） |
+| [`minidev-component-lib-template`](skills/minidev-component-lib-template/SKILL.md) | 起一个源码直发的小程序组件库 |
+| [`minidev-wrap-native-method`](skills/minidev-wrap-native-method/SKILL.md) | 把 `wx` / `my` / `tt` 的原生方法包成带缓存 / 超时 / 重试的增强方法 |
+
+---
+
 ## 示例
 
 - [`examples/combo-wechat/`](examples/combo-wechat/) —— `@mini-dev/hook` + `@mini-dev/unipath` + `@mini-dev/router` 组合示例：全局分享兜底 + 首页自动分发，可直接在微信开发者工具中打开运行。
@@ -257,6 +291,6 @@ npm install @mini-dev/markdown-core @mini-dev/markdown-adapter-wechat
 
 ---
 
-## 7. License
+## 9. License
 
 MIT

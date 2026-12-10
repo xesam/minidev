@@ -1,0 +1,11 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 16rpx;
+}
+
+.content {
+    padding: 32rpx;
+    background: #fff;
+    border-radius: 8rpx;
+}

@@ -1,0 +1,21 @@
+{
+    "description": "sample 公共配置：appid 留占位符 your-appid，真实值放 project.private.config.json（gitignore）",
+    "packOptions": {
+        "ignore": [],
+        "include": []
+    },
+    "setting": {
+        "urlCheck": true,
+        "es6": true,
+        "enhance": true,
+        "postcss": true,
+        "minified": true,
+        "nodeModules": true,
+        "minifyWXSS": true,
+        "minifyWXML": true
+    },
+    "compileType": "miniprogram",
+    "libVersion": "2.12.3",
+    "appid": "your-appid",
+    "projectname": "sample-{{name}}"
+}

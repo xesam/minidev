@@ -1,0 +1,4 @@
+<view wx:if="{{mask}}" class="mask {{visible ? 'show' : ''}}" bind:tap="onTapMask"></view>
+<view class="{{component}} {{visible ? 'show' : ''}} ui-class mini-class">
+    <slot></slot>
+</view>
