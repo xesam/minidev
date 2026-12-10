@@ -1,10 +1,16 @@
 {
-  "name": "minidev",
+  "name": "minidev-monorepo",
   "version": "0.0.0",
-  "description": "面向原生小程序开发的开源工具箱。不换框架，只补空缺。",
-  "main": "index.js",
+  "private": true,
+  "description": "面向原生小程序开发的开源工具箱：文档与示例（各库源码仍在独立仓库）",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "install:examples": "npm --prefix examples/combo-wechat/miniprogram install",
+    "typecheck": "tsc --noEmit -p examples/combo-wechat/tsconfig.json",
+    "check": "pnpm run typecheck"
   },
   "repository": {
     "type": "git",
@@ -12,10 +18,12 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/xesam/minidev/issues"
   },
-  "homepage": "https://github.com/xesam/minidev#readme"
+  "homepage": "https://github.com/xesam/minidev#readme",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
 }

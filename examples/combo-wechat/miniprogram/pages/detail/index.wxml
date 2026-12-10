@@ -1,0 +1,18 @@
+<!--detail/index.wxml-->
+<view class="container">
+  <view class="title">详情页</view>
+  <view class="hint">本页 $_name = <text class="code">detail</text>，分享时 onShareAppMessage 返回 params = <text class="code">{ id: {{id}} }</text>（来自 onLoad）</view>
+
+  <view class="card">
+    <view class="row">接收到的 id 参数：<text class="value">{{id}}</text></view>
+    <view class="row small">来源：分享链接 query.id 透传 → 首页 autoDispatch → router.navigateTo params.id → 本页 onLoad options.id</view>
+  </view>
+
+  <share-info
+    name="{{ $_name }}"
+    query="{{ receivedQuery }}"
+  />
+
+  <button class="btn share" open-type="share">分享本页（带 id=123）</button>
+  <button class="btn" bindtap="onTapBack">返回</button>
+</view>

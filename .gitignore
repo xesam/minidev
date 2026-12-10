@@ -1,18 +1,15 @@
-.idea
+# 系统 / 编辑器
 .DS_Store
-.vscode
-typings
-.git
-.MERGE_MSG.swp
-node_modules
-miniprogram_npm
-package-lock.json
-pnpm-lock.yaml
-*.private.config.json
+.idea/
+.vscode/
 
-\.*
-!.gitignore
-!.npmignore
-!.claude/
-.claude/settings.local.json
+# 依赖与产物
+node_modules/
+miniprogram_npm/
+.pnpm-store/
 coverage/
+
+# 本地私有配置
+*.private.config.json
+*.log
+.claude/settings.local.json

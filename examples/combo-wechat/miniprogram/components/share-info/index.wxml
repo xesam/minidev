@@ -1,0 +1,22 @@
+<view class="share-info">
+  <!-- 当前页分享约定 -->
+  <view class="section">
+    <view class="section-title">当前页分享约定（data 字段）</view>
+    <view class="row">
+      <text class="k">$_name</text>
+      <text class="v">{{ name || '（未声明，分享将回退到首页）' }}</text>
+    </view>
+  </view>
+
+  <!-- 接收到的参数 -->
+  <view class="section">
+    <view class="section-title">接收到的参数（onLoad options）</view>
+    <view wx:if="{{ queryEntries.length }}">
+      <view class="row" wx:for="{{ queryEntries }}" wx:key="k">
+        <text class="k">{{ item.k }}</text>
+        <text class="v">{{ item.v }}</text>
+      </view>
+    </view>
+    <view wx:else class="empty">（无参数 —— 正常进入或未被分发）</view>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+.page {
+    padding: 32rpx;
+}
+
+.header {
+    margin-bottom: 8rpx;
+}
+
+.title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.subtitle {
+    font-size: 24rpx;
+    color: #8a94a6;
+    margin-top: 8rpx;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+    margin-top: 16rpx;
+}
+
+.btn {
+    width: 100%;
+    font-size: 30rpx;
+}
+
+.btn.primary {
+    background: #2b6cb0;
+    color: #fff;
+}
+
+.tip {
+    margin-top: 32rpx;
+    font-size: 24rpx;
+    color: #8a94a6;
+    line-height: 1.6;
+}

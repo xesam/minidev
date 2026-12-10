@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "share-info": "/components/share-info/index"
+  },
+  "navigationBarTitleText": "详情页"
+}

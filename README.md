@@ -17,6 +17,7 @@
 - [4. 包间关系](#4-包间关系)
 - [5. 快速上手](#5-快速上手)
 - [6. 状态总览](#6-状态总览)
+- [示例](#示例)
 - [7. License](#7-license)
 
 ---
@@ -225,6 +226,8 @@ npm install @mini-dev/markdown-core @mini-dev/markdown-adapter-wechat
              → router.navigateTo({ name: 'detail' }) 跳转目标页
 ```
 
+可运行的完整版本见文末 [示例](#示例)。
+
 ---
 
 ## 6. 状态总览
@@ -243,6 +246,14 @@ npm install @mini-dev/markdown-core @mini-dev/markdown-adapter-wechat
 | `@mini-dev/location` | ![npm](https://img.shields.io/npm/v/@mini-dev/location.svg) | 微信 / 支付宝 / 抖音 | pnpm monorepo（core + 3 平台包） |
 | `@mini-dev/storage` | ![npm](https://img.shields.io/npm/v/@mini-dev/storage.svg) | 微信 / 支付宝 / 抖音 | pnpm monorepo（core + 3 平台包） |
 | `@mini-dev/markdown` | ![npm](https://img.shields.io/npm/v/@mini-dev/markdown-core.svg) | 微信（当前）/ 支付宝 / 抖音（adapter 待补） | pnpm monorepo（6 包） |
+
+---
+
+## 示例
+
+- [`examples/combo-wechat/`](examples/combo-wechat/) —— `@mini-dev/hook` + `@mini-dev/unipath` + `@mini-dev/router` 组合示例：全局分享兜底 + 首页自动分发，可直接在微信开发者工具中打开运行。
+
+运行步骤（npm 安装、构建 npm、类型检查）见该目录的 [README](examples/combo-wechat/README.md)。示例只作为工具箱的可运行样板，不承担本仓库的说明职责。
 
 ---
 

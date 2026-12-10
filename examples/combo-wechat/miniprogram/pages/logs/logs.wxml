@@ -1,0 +1,17 @@
+<!--logs.wxml-->
+<view class="container">
+  <view class="hint">本页 $_name = <text class="code">logs</text>；点「分享本页」生成落首页的链接，接收方打开后自动分发回本页。</view>
+
+  <share-info
+    name="{{ $_name }}"
+    query="{{ receivedQuery }}"
+  />
+
+  <button class="btn share" open-type="share">分享本页</button>
+
+  <scroll-view class="scrollarea" scroll-y type="list">
+    <block wx:for="{{logs}}" wx:key="timeStamp" wx:for-item="log">
+      <view class="log-item">{{index + 1}}. {{log.date}}</view>
+    </block>
+  </scroll-view>
+</view>
